@@ -81,7 +81,7 @@ export const CAST_SPECS: Record<CastName, CastSpec> = {
   // the Archduke: dark blue-black uniform, a red sash (the scarf slot), a military cap, his mustache
   duke: { body: '#2c3444', shirt: '#e8e4da', hat: 'cap', hatColor: '#232c3e', hair: '#4a3826', scarf: '#a8232a', mustache: true, belly: 0.25, height: 1.7, seed: 101 },
   // Sophie: a cream summer dress (body + apron in one colour), a wide light hat, blush
-  sophie: { body: '#ddd3c2', shirt: '#f2ecdf', hat: 'flatcap', hatColor: '#e8e0cc', hair: '#6a4a30', apron: '#ddd3c2', blush: true, height: 1.58, seed: 102 },
+  sophie: { body: '#93364a', shirt: '#f2ecdf', hat: 'none', hatColor: '#e8e0cc', hair: '#4a2c18', apron: '#f2e8da', scarf: '#e8b4b8', blush: true, height: 1.55, seed: 102 },
   // the driver (Leopold Loyka): grey-blue uniform, cap, mustache
   driver: { body: '#3a4152', shirt: '#d8d4c8', hat: 'cap', hatColor: '#2e3442', hair: '#3a2e20', mustache: true, height: 1.66, seed: 103 },
   // the front-seat official (Governor Potiorek): green-grey uniform, cap, mustache
@@ -254,8 +254,8 @@ function streetSignTex(text: string) {
     c.strokeRect(10, 10, 492, 108);
     c.fillStyle = '#eef2f8';
     c.textAlign = 'center';
-    c.font = '700 52px Inter';
-    c.fillText(text, 256, 84);
+    c.font = '700 44px Inter';
+    c.fillText(text, 256, 82);
   });
 }
 
@@ -912,7 +912,7 @@ export function buildWorld(scene: THREE.Scene): World {
   }
   // the calendar on the shop's quay wall, beside the corner (the date insert lives here)
   const calendar = new THREE.Group();
-  calendar.position.set(5.56, 1.95, 5.9);
+  calendar.position.set(5.42, 1.95, 5.9);
   calendar.rotation.y = -Math.PI / 2; // faces the quay (-x)
   world.add(calendar);
   box(1.0, 1.32, 0.05, paint('wood', { base: '#6b4a2a', seed: 181, grime: 0.2 }), calendar, 0, 0, 0);
@@ -1007,7 +1007,7 @@ export function buildWorld(scene: THREE.Scene): World {
 
   // ---- the finale board, waiting on the quay south of the corner
   const europe = buildEuropeBoard();
-  europe.group.position.set(6.1, 1.78, -6.2);
+  europe.group.position.set(4.95, 1.78, -6.2);
   europe.group.rotation.y = -Math.PI / 2; // faces the street
   world.add(europe.group);
 
