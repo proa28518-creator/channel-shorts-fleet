@@ -254,7 +254,7 @@ function shots(world: World): Shot[] {
     {
       // every number is a macro insert: the calendar page
       id: 'insert: 28 June 1914', a: W.date, b: W.city, look: M, aperture: 2.5, hand: 0.3,
-      cam: (t) => ({ pos: move(t, W.date, W.city, V(3.1, 1.95, 5.9), V(3.6, 1.95, 5.9), easeInOutSine), tgt: V(5.56, 1.95, 5.9), fov: 42 }),
+      cam: (t) => ({ pos: move(t, W.date, W.city, V(3.2, 1.95, 5.9), V(3.55, 1.95, 5.9), easeInOutSine), tgt: V(5.42, 1.95, 5.9), fov: 42 }),
       act: (t, f) => f.stage(t),
     },
     {
@@ -299,7 +299,7 @@ function shots(world: World): Shot[] {
     {
       // it falls behind them and goes off: blast blooms between camera and car, the car lurches on
       id: 'the bomb goes off behind', a: W.but, b: W.survived, look: M, hand: 1.1, blur: 3,
-      cam: (t) => ({ pos: move(t, W.but, W.survived, V(5.4, 2.0, -20.5), V(5.2, 1.95, -19.6), easeInOutSine), tgt: V(1.2, 0.8, -14.8), fov: 48 }),
+      cam: (t) => ({ pos: move(t, W.but, W.survived, V(-2.2, 2.4, -20.5), V(-2.0, 2.3, -19.8), easeInOutSine), tgt: V(1.2, 0.8, -13.9), fov: 50 }),
       act: (t, f) => { f.stage(t); quayCrowd(f, t, 'duck'); f.put('x6', V(3.3, 0, -17.6), { face: 'shock', arms: 'flail', turn: -0.5 }); },
     },
     {
@@ -323,7 +323,7 @@ function shots(world: World): Shot[] {
     {
       // a change of place on a dissolve: the hospital visit
       id: 'the hospital visit (dissolve)', a: W.hospital, b: W.returning, look: HOSPITAL, dissolve: true, hand: 0.4,
-      cam: (t) => ({ pos: move(t, W.hospital, W.returning, V(0.8, 1.7, 32.2), V(1.1, 1.65, 32.8), easeInOutSine), tgt: V(4.55, 1.25, 35.8), fov: 44 }),
+      cam: (t) => ({ pos: move(t, W.hospital, W.returning, V(0.6, 1.7, 31.9), V(0.9, 1.65, 32.5), easeInOutSine), tgt: V(4.6, 1.3, 35.9), fov: 44 }),
       act: (t, f) => {
         f.stage(t, false);
         f.put('duke', HOSPITAL_MARK.clone().add(V(0, 0, -0.6)), { face: 'neutral', arms: 'raise', armsFrom: 'down', armsK: smoothstep(W.hospital + 0.2, W.hospital + 0.6, t), turn: 0.3 });
@@ -378,7 +378,7 @@ function shots(world: World): Shot[] {
     {
       // he notices, stops, starts to reverse — with Princip in the frame's edge, watching
       id: 'he stops to reverse', a: W.noticed, b: W.coincidence, look: M, hand: 0.45,
-      cam: (t) => ({ pos: drift(V(6.2, 1.5, 4.6), t), tgt: carTgt(t, 0.8), fov: 44 }),
+      cam: (t) => ({ pos: drift(V(10.6, 1.5, -0.9), t), tgt: carTgt(t, 0.85), fov: 44 }),
       act: (t, f) => {
         f.stage(t, false);
         f.put('driver', f.seat('driver'), { face: t < W.noticed + 0.35 ? 'worried' : 'shock', arms: 'down', look: -0.6 });
@@ -458,7 +458,7 @@ function shots(world: World): Shot[] {
       // callback insert: the wrong street's sign, the spark catching (the grade warms)
       id: 'callback: the sign', a: W.theMistake, b: W.austria, look: M, hand: 0.3,
       grade: () => ({ sat: 1.06, warm: 0.04 }),
-      cam: (t) => ({ pos: move(t, W.theMistake, W.austria, V(4.8, 2.0, 0.2), V(4.8, 1.95, 0.9), easeInOutSine), tgt: V(4.8, 2.62, 3.52), fov: 40 }),
+      cam: (t) => ({ pos: move(t, W.theMistake, W.austria, V(4.8, 2.05, -1.1), V(4.8, 2.0, -0.5), easeInOutSine), tgt: V(4.8, 2.6, 3.52), fov: 44 }),
       act: (t, f) => f.stage(t),
     },
     {
@@ -470,7 +470,7 @@ function shots(world: World): Shot[] {
     {
       // the alliances drag in all of Europe: the map board, lines drawing themselves in, a small crane up
       id: 'the map: alliances', a: W.alliances, b: W.war, look: M, hand: 0.4,
-      cam: (t) => ({ pos: move(t, W.alliances, W.war, V(2.2, 1.9, -6.2), V(2.4, 2.2, -6.2), easeInOutSine), tgt: V(6.1, 1.75, -6.2), fov: 50 }),
+      cam: (t) => ({ pos: move(t, W.alliances, W.war, V(-2.0, 1.95, -6.2), V(-1.8, 2.05, -6.2), easeInOutSine), tgt: V(4.95, 1.7, -6.2), fov: 50 }),
       act: (t, f) => f.stage(t),
     },
     {
