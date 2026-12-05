@@ -1051,19 +1051,19 @@ export function buildBombFx(scene: THREE.Scene, origin: THREE.Vector3, t0: numbe
     fire.push({
       birth: t0 + FR() * 0.1, life: 0.9 + FR() * 0.7,
       origin: origin.clone().add(V(Math.cos(a) * 0.25, 0.15 + FR() * 0.3, Math.sin(a) * 0.25)),
-      dir: V(Math.cos(a) * 0.5, 1.1, Math.sin(a) * 0.5).normalize(), dist: 0.9, expand: 0.4,
-      rise: 1.5, buoy: 0.5, size: 0.55 + FR() * 0.5, grow: 0.16, heat0: 1, cool: 0.4,
+      dir: V(Math.cos(a) * 0.5, 1.1, Math.sin(a) * 0.5).normalize(), dist: 1.7, expand: 0.4,
+      rise: 1.5, buoy: 0.5, size: 0.5 + FR() * 0.35, grow: 0.16, heat0: 1, cool: 0.4,
       spin: spin(5), shade: 0.6 + FR() * 0.2, wind: V(0.3, 0, 0.1),
     });
   }
   const smoke: Puff[] = [];
-  for (let i = 0; i < 18; i++) { // the smoke column
+  for (let i = 0; i < 14; i++) { // the smoke column
     const a = FR() * Math.PI * 2;
     smoke.push({
       birth: t0 + 0.15 + FR() * 0.6, life: 3.4 + FR() * 2.2,
-      origin: origin.clone().add(V(Math.cos(a) * 0.4, 0.3 + FR() * 0.5, Math.sin(a) * 0.4)),
+      origin: origin.clone().add(V(Math.cos(a) * 0.7, 0.3 + FR() * 0.5, Math.sin(a) * 0.7)),
       dir: V(Math.cos(a) * 0.4, 1, Math.sin(a) * 0.4).normalize(), dist: 1.2, expand: 1,
-      rise: 2.6, buoy: -0.3, size: 0.45 + FR() * 0.35, grow: 0.5, heat0: 0.4, cool: 0.4,
+      rise: 2.6, buoy: -0.3, size: 0.35 + FR() * 0.25, grow: 0.5, heat0: 0.4, cool: 0.4,
       spin: spin(2.4), shade: 0.5 + FR() * 0.25, wind: V(0.6, 0, 0.15),
     });
   }
