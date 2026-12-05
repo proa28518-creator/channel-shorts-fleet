@@ -108,7 +108,7 @@ jobs:
           npm ci || npm install
           mkdir -p public/fonts
           if [ ! -f public/fonts/Cairo-Black.ttf ]; then
-            curl -fsSL "https://github.com/google/fonts/raw/main/ofl/cairo/static/Cairo-Black.ttf" -o public/fonts/Cairo-Black.ttf
+            curl -fsSL "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf" -o public/fonts/Cairo-Black.ttf
           fi
           if [ ! -f public/fonts/ArchivoBlack-Regular.ttf ]; then
             curl -fsSL "https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf" -o public/fonts/ArchivoBlack-Regular.ttf
@@ -159,7 +159,7 @@ jobs:
           npm ci || npm install
           mkdir -p public/fonts
           if [ ! -f public/fonts/Cairo-Black.ttf ]; then
-            curl -fsSL "https://github.com/google/fonts/raw/main/ofl/cairo/static/Cairo-Black.ttf" -o public/fonts/Cairo-Black.ttf
+            curl -fsSL "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf" -o public/fonts/Cairo-Black.ttf
           fi
           if [ ! -f public/fonts/ArchivoBlack-Regular.ttf ]; then
             curl -fsSL "https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf" -o public/fonts/ArchivoBlack-Regular.ttf
@@ -214,7 +214,7 @@ jobs:
           npm ci || npm install
           mkdir -p public/fonts
           if [ ! -f public/fonts/Cairo-Black.ttf ]; then
-            curl -fsSL "https://github.com/google/fonts/raw/main/ofl/cairo/static/Cairo-Black.ttf" -o public/fonts/Cairo-Black.ttf
+            curl -fsSL "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf" -o public/fonts/Cairo-Black.ttf
           fi
           if [ ! -f public/fonts/ArchivoBlack-Regular.ttf ]; then
             curl -fsSL "https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf" -o public/fonts/ArchivoBlack-Regular.ttf
