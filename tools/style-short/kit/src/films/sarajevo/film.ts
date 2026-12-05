@@ -239,22 +239,22 @@ function shots(world: World): Shot[] {
   };
   const cornerCrowd = (f: Film, t: number, mood: 'calm' | 'frozen') => {
     const fr = mood === 'frozen';
-    f.put('x4', V(5.4, 0, 4.35), { face: fr ? 'shock' : 'neutral', arms: 'down', turn: 0.5 });
-    f.put('x5', V(10.1, 0, 4.45), { face: fr ? 'shock' : 'neutral', arms: fr ? 'down' : 'hips', turn: -0.5 });
-    f.put('grocer', GROCER_DOOR.clone(), { face: fr ? 'shock' : 'neutral', arms: 'cross', turn: 0.3 });
+    f.put('x4', V(5.4, 0, 4.35), { face: fr ? 'worried' : 'neutral', arms: 'down', turn: 0.5 });
+    f.put('x5', V(10.1, 0, 4.45), { face: fr ? 'worried' : 'neutral', arms: fr ? 'down' : 'hips', turn: -0.5 });
+    f.put('grocer', GROCER_DOOR.clone(), { face: fr ? 'worried' : 'neutral', arms: 'cross', turn: 0.3 });
   };
   const M = MORNING;
   const S: Shot[] = [
     {
       // HOOK: the wrong turn itself, frame 1, camera already moving — the car swings under the FRANZ JOSEPH sign
       id: 'hook: the wrong turn, flash-forward', a: W.open, b: W.date, look: M, hand: 0.5,
-      cam: (t) => ({ pos: move(t, W.open, W.date, V(4.6, 1.05, 3.9), V(4.15, 1.0, 3.1)), tgt: carTgt(t, 0.8), fov: 46 }),
+      cam: (t) => ({ pos: move(t, W.open, W.date, V(5.6, 1.3, 5.2), V(5.2, 1.25, 4.6)), tgt: carTgt(t, 0.85), fov: 46 }),
       act: (t, f) => f.stage(t),
     },
     {
       // every number is a macro insert: the calendar page
       id: 'insert: 28 June 1914', a: W.date, b: W.city, look: M, aperture: 2.5, hand: 0.3,
-      cam: (t) => ({ pos: move(t, W.date, W.city, V(4.25, 1.9, 5.9), V(4.8, 1.92, 5.9), easeInOutSine), tgt: V(5.56, 1.95, 5.9), fov: 38 }),
+      cam: (t) => ({ pos: move(t, W.date, W.city, V(3.1, 1.95, 5.9), V(3.6, 1.95, 5.9), easeInOutSine), tgt: V(5.56, 1.95, 5.9), fov: 42 }),
       act: (t, f) => f.stage(t),
     },
     {
@@ -299,13 +299,13 @@ function shots(world: World): Shot[] {
     {
       // it falls behind them and goes off: blast blooms between camera and car, the car lurches on
       id: 'the bomb goes off behind', a: W.but, b: W.survived, look: M, hand: 1.1, blur: 3,
-      cam: (t) => ({ pos: move(t, W.but, W.survived, V(0.0, 1.7, -20.5), V(0.2, 1.6, -19.2), easeInOutSine), tgt: carTgt(t, 0.8), fov: 48 }),
+      cam: (t) => ({ pos: move(t, W.but, W.survived, V(5.4, 2.0, -20.5), V(5.2, 1.95, -19.6), easeInOutSine), tgt: V(1.2, 0.8, -14.8), fov: 48 }),
       act: (t, f) => { f.stage(t); quayCrowd(f, t, 'duck'); f.put('x6', V(3.3, 0, -17.6), { face: 'shock', arms: 'flail', turn: -0.5 }); },
     },
     {
       // he survived: ECU on the duke's face — shock, then defiance
       id: 'ecu: the duke, unhurt', a: W.survived, b: W.carryOn, look: M, aperture: 3.5, shutterMax: 0.25, hand: 0.5,
-      cam: (t) => { const s = seatAt('duke', t); return { pos: s.clone().add(V(0.95, 0.52, 0.85)), tgt: s.clone().add(V(0, 0.55, 0)), fov: 36 }; },
+      cam: (t) => { const s = seatAt('duke', t); return { pos: s.clone().add(V(1.05, 1.3, 0.95)), tgt: s.clone().add(V(0, 1.32, 0)), fov: 38 }; },
       act: (t, f) => {
         f.stage(t, false);
         f.put('duke', f.seat('duke'), { face: t < W.survived + 0.6 ? 'shock' : 'determined', arms: 'down', turn: 0.2 });
@@ -323,7 +323,7 @@ function shots(world: World): Shot[] {
     {
       // a change of place on a dissolve: the hospital visit
       id: 'the hospital visit (dissolve)', a: W.hospital, b: W.returning, look: HOSPITAL, dissolve: true, hand: 0.4,
-      cam: (t) => ({ pos: move(t, W.hospital, W.returning, V(3.2, 1.65, 32.6), V(3.5, 1.6, 33.2), easeInOutSine), tgt: V(4.55, 1.25, 35.8), fov: 44 }),
+      cam: (t) => ({ pos: move(t, W.hospital, W.returning, V(0.8, 1.7, 32.2), V(1.1, 1.65, 32.8), easeInOutSine), tgt: V(4.55, 1.25, 35.8), fov: 44 }),
       act: (t, f) => {
         f.stage(t, false);
         f.put('duke', HOSPITAL_MARK.clone().add(V(0, 0, -0.6)), { face: 'neutral', arms: 'raise', armsFrom: 'down', armsK: smoothstep(W.hospital + 0.2, W.hospital + 0.6, t), turn: 0.3 });
@@ -358,8 +358,7 @@ function shots(world: World): Shot[] {
       cam: (t) => {
         const cp = carPose(t);
         const steerW = cp.pos.clone().add(rot(V(0.42, 1.1, 0.2), cp.heading));
-        const back = rot(V(0.05, 0.45, 0.8), cp.heading);
-        return { pos: seatAt('driver', t).add(back), tgt: steerW, fov: 38 };
+        return { pos: cp.pos.clone().add(rot(V(1.7, 1.3, 1.6), cp.heading)), tgt: steerW, fov: 42 };
       },
       act: (t, f) => f.stage(t),
     },
@@ -379,7 +378,7 @@ function shots(world: World): Shot[] {
     {
       // he notices, stops, starts to reverse — with Princip in the frame's edge, watching
       id: 'he stops to reverse', a: W.noticed, b: W.coincidence, look: M, hand: 0.45,
-      cam: (t) => ({ pos: drift(V(8.7, 1.5, 3.7), t), tgt: seatAt('driver', t).add(V(0, 0.5, 0)), fov: 44 }),
+      cam: (t) => ({ pos: drift(V(6.2, 1.5, 4.6), t), tgt: carTgt(t, 0.8), fov: 44 }),
       act: (t, f) => {
         f.stage(t, false);
         f.put('driver', f.seat('driver'), { face: t < W.noticed + 0.35 ? 'worried' : 'shock', arms: 'down', look: -0.6 });
@@ -420,7 +419,7 @@ function shots(world: World): Shot[] {
     {
       // he finds the car stopped in front of him, two metres away: over his shoulder, held, almost still
       id: 'ots: two metres', a: W.found, b: W.drew, look: M, hand: 0.15,
-      cam: (t) => { const pp = principPos(t); return { pos: pp.clone().add(V(0.5, 0.62, 1.05)), tgt: seatAt('duke', t).add(V(0, 0.4, 0)), fov: 42 }; },
+      cam: (t) => ({ pos: drift(V(5.4, 1.25, 2.7), t), tgt: principPos(t).add(V(0, 1.0, 0)), fov: 46 }),
       act: (t, f) => {
         f.stage(t);
         f.put('princip', principPos(t), { face: t < W.found + 0.8 ? 'shock' : 'determined', arms: 'down', walk: t > W.found + 0.2 && t < W.found + 1.9 ? t * 1.6 : undefined });
@@ -439,13 +438,13 @@ function shots(world: World): Shot[] {
       // two shots: two flashes from the car's side, the grade kicking with each crack
       id: 'two shots', a: W.shots, b: W.first, look: M, hand: 0.7, blur: 3,
       grade: (t) => { const s = SHOT_TIMES.reduce((a, st) => a + Math.exp(-Math.abs(t - st) * 22), 0); return { exposure: 1 + 0.3 * s }; },
-      cam: (t) => ({ pos: drift(V(5.2, 1.4, 2.2), t), tgt: V(7.4, 1.0, 0.9), fov: 46 }),
+      cam: (t) => ({ pos: drift(V(4.9, 1.5, 3.1), t), tgt: V(7.3, 1.05, 1.1), fov: 50 }),
       act: (t, f) => { f.stage(t); f.put('princip', principPos(t), { face: 'determined', arms: 'point', turn: -0.3 }); cornerCrowd(f, t, 'frozen'); },
     },
     {
       // the first in the duke's neck, the second in Sophie's belly: two slumps, no gore
       id: 'the two slumps', a: W.first, b: W.died, look: M, hand: 0.4,
-      cam: (t) => ({ pos: drift(V(5.9, 1.5, -1.1), t), tgt: seatAt('duke', t).add(V(0, 0.45, 0)), fov: 42 }),
+      cam: (t) => ({ pos: drift(V(4.6, 1.8, -0.6), t), tgt: seatAt('duke', t).add(V(0, 0.5, 0)), fov: 42 }),
       act: (t, f) => { f.stage(t); cornerCrowd(f, t, 'frozen'); },
     },
     {
@@ -459,7 +458,7 @@ function shots(world: World): Shot[] {
       // callback insert: the wrong street's sign, the spark catching (the grade warms)
       id: 'callback: the sign', a: W.theMistake, b: W.austria, look: M, hand: 0.3,
       grade: () => ({ sat: 1.06, warm: 0.04 }),
-      cam: (t) => ({ pos: move(t, W.theMistake, W.austria, V(3.3, 1.6, 1.4), V(3.9, 1.7, 2.3), easeInOutSine), tgt: V(4.8, 2.35, 3.52), fov: 40 }),
+      cam: (t) => ({ pos: move(t, W.theMistake, W.austria, V(4.8, 2.0, 0.2), V(4.8, 1.95, 0.9), easeInOutSine), tgt: V(4.8, 2.62, 3.52), fov: 40 }),
       act: (t, f) => f.stage(t),
     },
     {
@@ -471,7 +470,7 @@ function shots(world: World): Shot[] {
     {
       // the alliances drag in all of Europe: the map board, lines drawing themselves in, a small crane up
       id: 'the map: alliances', a: W.alliances, b: W.war, look: M, hand: 0.4,
-      cam: (t) => ({ pos: move(t, W.alliances, W.war, V(3.6, 1.7, -6.2), V(3.4, 2.5, -6.2), easeInOutSine), tgt: V(6.1, 1.7, -6.2), fov: 44 }),
+      cam: (t) => ({ pos: move(t, W.alliances, W.war, V(2.2, 1.9, -6.2), V(2.4, 2.2, -6.2), easeInOutSine), tgt: V(6.1, 1.75, -6.2), fov: 50 }),
       act: (t, f) => f.stage(t),
     },
     {
@@ -492,8 +491,14 @@ function shots(world: World): Shot[] {
       // final callback: the hook's framing — the sign, the corner, the stopped car — held to the last word and past it
       id: 'final: one mistake', a: W.final, b: W.end, look: M, hand: 0.25,
       grade: () => ({ sat: 0.85 }),
-      cam: (t) => ({ pos: move(t, W.final, W.end, V(4.9, 1.15, 4.7), V(4.5, 1.1, 4.1), easeInOutSine), tgt: V(7.2, 1.0, 1.2), fov: 46 }),
-      act: (t, f) => f.stage(t),
+      cam: (t) => ({ pos: move(t, W.final, W.end, V(3.9, 1.6, 5.6), V(3.7, 1.5, 5.2), easeInOutSine), tgt: V(7.0, 1.0, 1.0), fov: 46 }),
+      act: (t, f) => {
+        f.stage(t, false);
+        f.put('duke', f.seat('duke'), { face: 'sleepy', arms: 'down', lean: 0.5, tilt: 0.25 });
+        f.put('sophie', f.seat('sophie'), { face: 'sleepy', arms: 'down', lean: 0.45, tilt: -0.2 });
+        f.put('driver', f.seat('driver'), { face: 'worried', arms: 'down' });
+        f.put('aide', f.seat('aide'), { face: 'worried', arms: 'down' });
+      },
     },
   ];
   // the push into the shop runs on into Princip's reveal: one motivated move, no cut
@@ -623,8 +628,8 @@ export class Film {
     // the riders, with the day written on their faces
     const shot1 = SHOT_TIMES[0];
     const shot2 = SHOT_TIMES[1];
-    this.put('driver', this.seat('driver'), { face: t < W.driverErr ? 'neutral' : t < shot1 ? 'worried' : 'shock', arms: 'down' });
-    this.put('aide', this.seat('aide'), { face: t < shot1 ? 'neutral' : 'shock', arms: 'down' });
+    this.put('driver', this.seat('driver'), { face: t < W.driverErr ? 'neutral' : 'worried', arms: 'down' });
+    this.put('aide', this.seat('aide'), { face: t < shot1 ? 'neutral' : 'worried', arms: 'down' });
     const dukeOut = (t >= W.duke && t < W.ride) || (t >= W.hospital && t < W.returning);
     if (!dukeOut) {
       const slump = smoothstep(shot1 + 0.75, shot1 + 1.35, t);
