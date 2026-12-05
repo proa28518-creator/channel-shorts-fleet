@@ -241,14 +241,14 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - name: Render Slice ${{ matrix.chunk }}/20 (GL=swangle)
+      - name: Render Slice ${{ matrix.chunk }}/40 (GL=swangle)
         working-directory: ${{ needs.probe.outputs.kit_dir }}
         env:
           GL: swangle
@@ -268,7 +268,7 @@ jobs:
             curl -fsSL "https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-900-normal.ttf" -o public/fonts/Inter-Black.ttf
           fi
           TOTAL=${{ needs.probe.outputs.total_frames }}
-          PER=$(( (TOTAL + 19) / 20 ))
+          PER=$(( (TOTAL + 39) / 40 ))
           FROM=$(( ${{ matrix.chunk }} * PER ))
           TO=$(( FROM + PER - 1 ))
           LAST=$(( TOTAL - 1 ))
