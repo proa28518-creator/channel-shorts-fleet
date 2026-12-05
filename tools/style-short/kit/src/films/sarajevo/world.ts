@@ -896,8 +896,11 @@ export function buildWorld(scene: THREE.Scene): World {
     const ironM = new THREE.MeshStandardMaterial({ color: '#23272c', roughness: 0.5, metalness: 0.55 });
     box(0.95, 0.06, 0.06, ironM, shop, 5.28, 3.38, 4.42);
     mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.34, 6), ironM, shop, 4.92, 3.18, 4.42);
-    const hang = plane(0.74, 0.74, new THREE.MeshStandardMaterial({ map: hangingSignTex(), roughness: 0.7, side: THREE.DoubleSide }), shop, 4.92, 2.78, 4.42);
-    hang.rotation.y = Math.PI / 2;
+    const hangMat = new THREE.MeshStandardMaterial({ map: hangingSignTex(), roughness: 0.7 });
+    const hangA = plane(0.74, 0.74, hangMat, shop, 4.914, 2.78, 4.42);
+    hangA.rotation.y = -Math.PI / 2; // faces the quay (-x): readable, not mirrored
+    const hangB = plane(0.74, 0.74, hangMat, shop, 4.926, 2.78, 4.42);
+    hangB.rotation.y = Math.PI / 2; // faces the street (+x)
     // goods out front: crates, sacks, barrels
     crate(shop, 11.9, 0, 3.35, 0.62, 141, 0.2);
     crate(shop, 12.62, 0, 3.85, 0.55, 149, -0.15);
