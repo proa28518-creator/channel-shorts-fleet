@@ -299,7 +299,7 @@ function shots(world: World): Shot[] {
     {
       // it falls behind them and goes off: blast blooms between camera and car, the car lurches on
       id: 'the bomb goes off behind', a: W.but, b: W.survived, look: M, hand: 1.1, blur: 3,
-      cam: (t) => ({ pos: move(t, W.but, W.survived, V(-3.2, 3.4, -23.5), V(-3.0, 3.3, -22.8), easeInOutSine), tgt: V(1.6, 0.7, -14.2), fov: 52 }),
+      cam: (t) => ({ pos: move(t, W.but, W.survived, V(-3.4, 3.8, -24.5), V(-3.2, 3.6, -23.8), easeInOutSine), tgt: V(1.8, 0.8, -14.0), fov: 52 }),
       act: (t, f) => { f.stage(t); quayCrowd(f, t, 'duck'); f.put('x6', V(3.3, 0, -17.6), { face: 'shock', arms: 'flail', turn: -0.5 }); },
     },
     {
