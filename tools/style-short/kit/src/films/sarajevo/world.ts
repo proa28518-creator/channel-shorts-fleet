@@ -81,7 +81,7 @@ export const CAST_SPECS: Record<CastName, CastSpec> = {
   // the Archduke: dark blue-black uniform, a red sash (the scarf slot), a military cap, his mustache
   duke: { body: '#2c3444', shirt: '#e8e4da', hat: 'cap', hatColor: '#232c3e', hair: '#4a3826', scarf: '#a8232a', mustache: true, belly: 0.25, height: 1.7, seed: 101 },
   // Sophie: a cream summer dress (body + apron in one colour), a wide light hat, blush
-  sophie: { body: '#93364a', shirt: '#f2ecdf', hat: 'none', hatColor: '#e8e0cc', hair: '#4a2c18', apron: '#f2e8da', scarf: '#e8b4b8', blush: true, height: 1.55, seed: 102 },
+  sophie: { body: '#93364a', shirt: '#f2ecdf', hat: 'none', hatColor: '#e8e0cc', hair: '#4a2c18', hairStyle: 'bun', apron: '#f2e8da', scarf: '#e8b4b8', blush: true, height: 1.55, seed: 102 },
   // the driver (Leopold Loyka): grey-blue uniform, cap, mustache
   driver: { body: '#3a4152', shirt: '#d8d4c8', hat: 'cap', hatColor: '#2e3442', hair: '#3a2e20', mustache: true, height: 1.66, seed: 103 },
   // the front-seat official (Governor Potiorek): green-grey uniform, cap, mustache
@@ -99,7 +99,7 @@ export const EXTRA_SPECS: CastSpec[] = [
   { body: '#6a5138', shirt: '#d9d2c2', hat: 'flatcap', hatColor: '#4a3826', hair: '#33241a', height: 1.64, seed: 201 },
   { body: '#44503e', shirt: '#e6e0d0', hat: 'cap', hatColor: '#37402f', hair: '#584a38', mustache: true, height: 1.7, seed: 202 },
   { body: '#3c3430', shirt: '#e8e2d4', hat: 'tophat', hatColor: '#242126', hair: '#8a8578', belly: 0.2, height: 1.66, seed: 203 },
-  { body: '#7c4a56', shirt: '#f0e6da', hat: 'flatcap', hatColor: '#cbb894', hair: '#4a2e1e', apron: '#7c4a56', blush: true, height: 1.56, seed: 204 },
+  { body: '#7c4a56', shirt: '#f0e6da', hat: 'none', hatColor: '#cbb894', hair: '#4a2e1e', hairStyle: 'long', apron: '#7c4a56', blush: true, height: 1.56, seed: 204 },
   { body: '#5d6e7e', shirt: '#e2ddcf', hat: 'cap', hatColor: '#46525e', hair: '#6a4a26', height: 1.28, seed: 205 },
   { body: '#71463a', shirt: '#ddd5c2', hat: 'beanie', hatColor: '#54443a', hair: '#2c2016', mustache: true, height: 1.6, seed: 206 },
   { body: '#4e4438', shirt: '#e8e2d4', hat: 'flatcap', hatColor: '#66543c', hair: '#7a6a52', height: 1.72, seed: 207 },
@@ -1063,7 +1063,7 @@ export function buildBombFx(scene: THREE.Scene, origin: THREE.Vector3, t0: numbe
       birth: t0 + 0.15 + FR() * 0.6, life: 3.4 + FR() * 2.2,
       origin: origin.clone().add(V(Math.cos(a) * 0.4, 0.3 + FR() * 0.5, Math.sin(a) * 0.4)),
       dir: V(Math.cos(a) * 0.4, 1, Math.sin(a) * 0.4).normalize(), dist: 1.2, expand: 1,
-      rise: 2.6, buoy: -0.3, size: 0.9 + FR() * 0.8, grow: 0.5, heat0: 0.4, cool: 0.4,
+      rise: 2.6, buoy: -0.3, size: 0.45 + FR() * 0.35, grow: 0.5, heat0: 0.4, cool: 0.4,
       spin: spin(2.4), shade: 0.5 + FR() * 0.25, wind: V(0.6, 0, 0.15),
     });
   }
@@ -1074,7 +1074,7 @@ export function buildBombFx(scene: THREE.Scene, origin: THREE.Vector3, t0: numbe
       birth: t0 + 0.04 + FR() * 0.1, life: 1.1 + FR() * 0.7,
       origin: origin.clone().add(V(0, 0.16, 0)),
       dir: V(Math.cos(a), 0.1, Math.sin(a)).normalize(), dist: 2.6 + FR() * 1.2, expand: 0.35,
-      rise: 0.5, buoy: 0, size: 0.35 + FR() * 0.3, grow: 0.2, heat0: 0, cool: 1,
+      rise: 0.5, buoy: 0, size: 0.22 + FR() * 0.18, grow: 0.2, heat0: 0, cool: 1,
       spin: spin(3), shade: 0.75 + FR() * 0.2, wind: V(0.35, 0, 0.08),
     });
   }
@@ -1091,7 +1091,7 @@ export function buildBombFx(scene: THREE.Scene, origin: THREE.Vector3, t0: numbe
     return sys;
   };
   mkSys(fire, '#5a4a42', 1, 1.4);
-  mkSys(smoke, '#55504e', 2, 0.5);
+  mkSys(smoke, '#7a756f', 2, 0.5);
   mkSys(dust, '#c9b48f', 3, 0);
   const debris = new Debris(origin.clone().add(V(0, 0.4, 0)), t0, 26, 19140628);
   g.add(debris.mesh);
@@ -1138,7 +1138,7 @@ export function buildWarSmoke(scene: THREE.Scene, t0: number): WarSmoke {
       birth: t0 + FR() * 20, life: 15 + FR() * 8,
       origin: V(-6 + FR() * 36, 6.5 + FR() * 4.5, -30 + FR() * 75),
       dir: V(0.3, 1, 0.1).normalize(), dist: 2.5, expand: 3,
-      rise: 1.1, buoy: 0.04, size: 2.6 + FR() * 2, grow: 2.5, heat0: 0, cool: 1,
+      rise: 1.1, buoy: 0.04, size: 1.8 + FR() * 1.2, grow: 2.5, heat0: 0, cool: 1,
       spin: V((FR() - 0.5), (FR() - 0.5), (FR() - 0.5)), shade: 0.45 + FR() * 0.2, wind: V(0.85, 0, 0.2),
     });
   }
