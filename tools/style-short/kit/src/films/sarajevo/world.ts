@@ -127,6 +127,11 @@ function plane(w: number, h: number, m: THREE.Material | THREE.Material[], paren
   planeUVs(g, w, h);
   return mesh(g, m, parent, x, y, z);
 }
+/** A flat plane with standard 0..1 UVs — for canvas-texture signs, posters and maps that must show whole. */
+function plane01(w: number, h: number, m: THREE.Material | THREE.Material[], parent: THREE.Object3D, x: number, y: number, z: number) {
+  const g = new THREE.PlaneGeometry(w, h);
+  return mesh(g, m, parent, x, y, z);
+}
 
 /** Worn paper for the inserts: stains, foxing, fibres, a darkened edge (the worked example's poster technique). */
 function agePaper(c: CanvasRenderingContext2D, W: number, H: number, seed: number) {
@@ -421,7 +426,7 @@ function buildEuropeBoard(): EuropeBoard {
   const frame = new THREE.MeshStandardMaterial({ color: '#5a4632', roughness: 0.75 });
   const face = new THREE.MeshStandardMaterial({ map: europeTex(), roughness: 0.85 });
   box(BOARD_W + 0.16, BOARD_H + 0.16, 0.07, frame, g, 0, 0, -0.045);
-  plane(BOARD_W, BOARD_H, face, g, 0, 0, 0);
+  plane01(BOARD_W, BOARD_H, face, g, 0, 0, 0);
   for (const sx of [-1, 1]) { // easel legs, splayed (the group sits 1.78 up, so the legs reach the ground)
     const leg = box(0.09, 1.9, 0.09, frame, g, sx * 1.35, -0.82, -0.28);
     leg.rotation.x = 0.22;
@@ -887,7 +892,7 @@ export function buildWorld(scene: THREE.Scene): World {
     mesh(new THREE.SphereGeometry(0.045, 10, 8), new THREE.MeshStandardMaterial({ color: '#c8a050', roughness: 0.3, metalness: 0.7 }), front, 2.55, 1.3, 0.24);
     box(1.3, 0.14, 0.55, stone, front, 2.9, 0.07, 0.35);
     // the board, the awning and its poles
-    plane(5.8, 1.05, new THREE.MeshStandardMaterial({ map: shopSignTex(), roughness: 0.7 }), front, 0, 3.78, 0.16);
+    plane01(5.8, 1.05, new THREE.MeshStandardMaterial({ map: shopSignTex(), roughness: 0.7 }), front, 0, 3.78, 0.16);
     const awn = plane(5.9, 1.7, new THREE.MeshStandardMaterial({ map: awningTex(), roughness: 0.9, side: THREE.DoubleSide }), front, 0, 2.75, 0.85);
     awn.rotation.x = -0.5;
     const poleM = new THREE.MeshStandardMaterial({ color: '#3a3f45', roughness: 0.5, metalness: 0.5 });
@@ -897,9 +902,9 @@ export function buildWorld(scene: THREE.Scene): World {
     box(0.95, 0.06, 0.06, ironM, shop, 5.28, 3.38, 4.42);
     mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.34, 6), ironM, shop, 4.92, 3.18, 4.42);
     const hangMat = new THREE.MeshStandardMaterial({ map: hangingSignTex(), roughness: 0.7 });
-    const hangA = plane(0.74, 0.74, hangMat, shop, 4.914, 2.78, 4.42);
+    const hangA = plane01(0.74, 0.74, hangMat, shop, 4.914, 2.78, 4.42);
     hangA.rotation.y = -Math.PI / 2; // faces the quay (-x): readable, not mirrored
-    const hangB = plane(0.74, 0.74, hangMat, shop, 4.926, 2.78, 4.42);
+    const hangB = plane01(0.74, 0.74, hangMat, shop, 4.926, 2.78, 4.42);
     hangB.rotation.y = Math.PI / 2; // faces the street (+x)
     // goods out front: crates, sacks, barrels
     crate(shop, 11.9, 0, 3.35, 0.62, 141, 0.2);
@@ -916,7 +921,7 @@ export function buildWorld(scene: THREE.Scene): World {
   calendar.rotation.y = -Math.PI / 2; // faces the quay (-x)
   world.add(calendar);
   box(1.0, 1.32, 0.05, paint('wood', { base: '#6b4a2a', seed: 181, grime: 0.2 }), calendar, 0, 0, 0);
-  plane(0.9, 1.2, new THREE.MeshStandardMaterial({ map: calendarTex(), roughness: 0.85 }), calendar, 0, 0, 0.035);
+  plane01(0.9, 1.2, new THREE.MeshStandardMaterial({ map: calendarTex(), roughness: 0.85 }), calendar, 0, 0, 0.035);
 
   // ---- the hospital: a stone block on the quay with a portico and its sign
   {
@@ -935,7 +940,7 @@ export function buildWorld(scene: THREE.Scene): World {
     const red = new THREE.MeshStandardMaterial({ color: '#b0271f', roughness: 0.6 });
     box(0.17, 0.52, 0.05, red, hosp, 0, 4.32, 4.42, false); // the cross over the door
     box(0.52, 0.17, 0.05, red, hosp, 0, 4.32, 4.42, false);
-    plane(3.2, 1.05, new THREE.MeshStandardMaterial({ map: hospitalSignTex(), roughness: 0.8 }), hosp, 0, 5.7, 3.14);
+    plane01(3.2, 1.05, new THREE.MeshStandardMaterial({ map: hospitalSignTex(), roughness: 0.8 }), hosp, 0, 5.7, 3.14);
   }
 
   // ---- street furniture: the corner sign post, lamps, plane trees
@@ -954,8 +959,8 @@ export function buildWorld(scene: THREE.Scene): World {
       post.add(sg);
       box(1.86, 0.5, 0.045, ironM, sg, 0, 0, 0);
       const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55 });
-      plane(1.8, 0.44, m, sg, 0, 0, 0.028);
-      const back = plane(1.8, 0.44, m, sg, 0, 0, -0.028);
+      plane01(1.8, 0.44, m, sg, 0, 0, 0.028);
+      const back = plane01(1.8, 0.44, m, sg, 0, 0, -0.028);
       back.rotation.y = Math.PI;
     };
     signPair(streetSignTex('FRANZ JOSEPH STR.'), 2.68, 0); // read from the quay
@@ -1013,7 +1018,7 @@ export function buildWorld(scene: THREE.Scene): World {
 
   // ---- the war broadsheet, left on a crate at the south corner
   crate(world, 5.2, 0, -3.95, 0.55, 241, 0.3);
-  const warPaper = plane(0.62, 0.83, new THREE.MeshStandardMaterial({ map: warPaperTex(), roughness: 0.85, side: THREE.DoubleSide }), world, 5.2, 0.6, -3.95);
+  const warPaper = plane01(0.62, 0.83, new THREE.MeshStandardMaterial({ map: warPaperTex(), roughness: 0.85, side: THREE.DoubleSide }), world, 5.2, 0.6, -3.95);
   warPaper.rotation.set(-Math.PI / 2 + 0.14, 0, 0.25);
 
   // ---- the car, parked at the stop: the frozen moment, facing east into Franz Joseph Street
