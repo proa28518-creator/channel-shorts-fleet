@@ -1,0 +1,6 @@
+node_modules/
+.venv/
+out/
+__pycache__/
+teardowns/*/work/
+*.muse-github-snapshot-sync.json
