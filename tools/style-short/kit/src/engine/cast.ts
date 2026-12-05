@@ -30,6 +30,9 @@ export interface CastSpec {
   /** round 131: pink cheek ovals, as on about half of the reference's cast (ref 1 0:06: the emperor and both guards; his wall
    *  soldier at 0:42 has none) */
   blush?: boolean;
+  /** a woman's hair, drawn over the crown (the plain tuft alone reads bald): 'bun' adds the 1914
+   *  pompadour bun at the back; 'long' adds side panels falling past the shoulders. */
+  hairStyle?: 'bun' | 'long';
   seed?: number;
 }
 
@@ -543,6 +546,40 @@ export class Actor {
     c.strokeStyle = 'rgba(20,16,22,0.5)';
     c.lineWidth = 4;
     c.stroke();
+    if (s.hairStyle) {
+      // a woman's hair over the crown: a swept dome with a wavy hairline, so a bare head never reads bald
+      c.fillStyle = s.hair;
+      if (s.hairStyle === 'bun') {
+        c.beginPath(); // the pompadour bun, high at the back
+        c.arc(-hs * HEAD_R * 0.42, -HEAD_R - 26, 54, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = 'rgba(20,16,22,0.5)';
+        c.lineWidth = 4;
+        c.stroke();
+        c.fillStyle = s.hair;
+      }
+      c.beginPath();
+      c.moveTo(-HEAD_R - 4, 6);
+      c.bezierCurveTo(-HEAD_R - 10, -HEAD_R - 66, HEAD_R + 10, -HEAD_R - 66, HEAD_R + 4, 6);
+      c.bezierCurveTo(HEAD_R * 0.55, -34, HEAD_R * 0.28, -58, 0, -52);
+      c.bezierCurveTo(-HEAD_R * 0.28, -58, -HEAD_R * 0.55, -34, -HEAD_R - 4, 6);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = 'rgba(20,16,22,0.5)';
+      c.lineWidth = 4;
+      c.stroke();
+      if (s.hairStyle === 'long') {
+        c.fillStyle = s.hair;
+        for (const side of [-1, 1]) { // panels falling past the jaw to the shoulders
+          c.beginPath();
+          c.roundRect(side * (HEAD_R - 30) - 24, -30, 48, HEAD_R + 128, 22);
+          c.fill();
+          c.strokeStyle = 'rgba(20,16,22,0.5)';
+          c.lineWidth = 4;
+          c.stroke();
+        }
+      }
+    }
     if (soot > 0) {
       // round 37: cartoon soot is smudges with clean skin showing through (a clean ring round the eyes, the
       // middle of the face), never a flat dark face: flat, it read as a dark-skinned face, not a burnt one
