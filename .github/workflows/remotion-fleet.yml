@@ -90,7 +90,10 @@ jobs:
               fs.appendFileSync(out, 'composition_id=' + (r.composition_id || r.id || 'Mill') + '\n');
               fs.appendFileSync(out, 'film_slug=' + (r.film_slug || r.film || (r.composition_id || 'mill').toLowerCase()) + '\n');
               fs.appendFileSync(out, 'mode=' + (r.mode || 'stills') + '\n');
-              fs.appendFileSync(out, 'stills_frames=' + (Array.isArray(r.frames) ? r.frames.join(' ') : (r.frames || '')) + '\n');
+              const rawF = Array.isArray(r.frames) ? r.frames.join(' ') : String(r.frames || '');
+              const cleanF = rawF.replace(/,/g, ' ').split(/\s+/).filter(Boolean);
+              if (cleanF.some((f) => !/^\d+$/.test(f))) { console.error('frames must be frame numbers (space-separated), got: ' + rawF); process.exit(1); }
+              fs.appendFileSync(out, 'stills_frames=' + cleanF.join(' ') + '\n');
               fs.appendFileSync(out, 'audio_file=' + (r.audio_file || '') + '\n');
               fs.appendFileSync(out, 'quality=' + String(r.quality ?? 1) + '\n');
               fs.appendFileSync(out, 'captions=' + String(r.captions !== false) + '\n');
