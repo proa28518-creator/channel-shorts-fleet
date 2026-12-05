@@ -248,7 +248,7 @@ function shots(world: World): Shot[] {
     {
       // HOOK: the wrong turn itself, frame 1, camera already moving — the car swings under the FRANZ JOSEPH sign
       id: 'hook: the wrong turn, flash-forward', a: W.open, b: W.date, look: M, hand: 0.5,
-      cam: (t) => ({ pos: move(t, W.open, W.date, V(5.6, 1.3, 5.2), V(5.2, 1.25, 4.6)), tgt: carTgt(t, 0.85), fov: 46 }),
+      cam: (t) => ({ pos: move(t, W.open, W.date, V(5.9, 1.32, 5.3), V(5.5, 1.27, 4.7)), tgt: carTgt(t, 0.85), fov: 46 }),
       act: (t, f) => f.stage(t),
     },
     {
@@ -299,7 +299,7 @@ function shots(world: World): Shot[] {
     {
       // it falls behind them and goes off: blast blooms between camera and car, the car lurches on
       id: 'the bomb goes off behind', a: W.but, b: W.survived, look: M, hand: 1.1, blur: 3,
-      cam: (t) => ({ pos: move(t, W.but, W.survived, V(-2.2, 2.4, -20.5), V(-2.0, 2.3, -19.8), easeInOutSine), tgt: V(1.2, 0.8, -13.9), fov: 50 }),
+      cam: (t) => ({ pos: move(t, W.but, W.survived, V(-3.2, 3.4, -23.5), V(-3.0, 3.3, -22.8), easeInOutSine), tgt: V(1.6, 0.7, -14.2), fov: 52 }),
       act: (t, f) => { f.stage(t); quayCrowd(f, t, 'duck'); f.put('x6', V(3.3, 0, -17.6), { face: 'shock', arms: 'flail', turn: -0.5 }); },
     },
     {
@@ -323,7 +323,7 @@ function shots(world: World): Shot[] {
     {
       // a change of place on a dissolve: the hospital visit
       id: 'the hospital visit (dissolve)', a: W.hospital, b: W.returning, look: HOSPITAL, dissolve: true, hand: 0.4,
-      cam: (t) => ({ pos: move(t, W.hospital, W.returning, V(0.6, 1.7, 31.9), V(0.9, 1.65, 32.5), easeInOutSine), tgt: V(4.6, 1.3, 35.9), fov: 44 }),
+      cam: (t) => ({ pos: move(t, W.hospital, W.returning, V(0.4, 1.8, 31.6), V(0.7, 1.75, 32.2), easeInOutSine), tgt: V(4.7, 1.35, 36.0), fov: 44 }),
       act: (t, f) => {
         f.stage(t, false);
         f.put('duke', HOSPITAL_MARK.clone().add(V(0, 0, -0.6)), { face: 'neutral', arms: 'raise', armsFrom: 'down', armsK: smoothstep(W.hospital + 0.2, W.hospital + 0.6, t), turn: 0.3 });
@@ -458,7 +458,7 @@ function shots(world: World): Shot[] {
       // callback insert: the wrong street's sign, the spark catching (the grade warms)
       id: 'callback: the sign', a: W.theMistake, b: W.austria, look: M, hand: 0.3,
       grade: () => ({ sat: 1.06, warm: 0.04 }),
-      cam: (t) => ({ pos: move(t, W.theMistake, W.austria, V(4.8, 2.05, -1.1), V(4.8, 2.0, -0.5), easeInOutSine), tgt: V(4.8, 2.6, 3.52), fov: 44 }),
+      cam: (t) => ({ pos: move(t, W.theMistake, W.austria, V(3.4, 2.0, -0.2), V(3.6, 1.98, 0.3), easeInOutSine), tgt: V(4.82, 2.58, 3.52), fov: 44 }),
       act: (t, f) => f.stage(t),
     },
     {
