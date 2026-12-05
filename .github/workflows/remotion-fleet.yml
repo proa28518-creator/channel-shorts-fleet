@@ -135,23 +135,26 @@ jobs:
           echo "fps=$FPS" >> "$GITHUB_OUTPUT"
 
   # --------------------------------------------------------------------
-  # MODE 1: FAST PREVIEW STILLS + CONTACT SHEET (OFFLOADED TO GITHUB)
+  # MODE 1: PREVIEW STILLS — SHARDED ACROSS ALL 20 RUNNERS, SHEET ASSEMBLED AFTER
+  # (standing rule: no rendering work ever runs on a single machine, previews included)
   # --------------------------------------------------------------------
-  stills_preview:
+  stills_shard:
     needs: [probe]
     if: ${{ needs.probe.outputs.mode == 'stills' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: pip install pillow numpy
-      - name: Render Stills & Build Contact Sheet (GL=swangle)
+      - name: Render My Share Of The Stills (GL=swangle)
         working-directory: ${{ needs.probe.outputs.kit_dir }}
         env:
           GL: swangle
@@ -170,15 +173,51 @@ jobs:
           if [ ! -f public/fonts/Inter-Black.ttf ]; then
             curl -fsSL "https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-900-normal.ttf" -o public/fonts/Inter-Black.ttf
           fi
+          FRAMES=$(node -e "
+            const explicit = '${{ needs.probe.outputs.stills_frames }}'.trim();
+            const total = Number('${{ needs.probe.outputs.total_frames }}');
+            let list;
+            if (explicit) { list = explicit.split(/\s+/).map(Number).filter(Number.isFinite); }
+            else { const n = Math.min(16, total); list = Array.from({ length: n }, (_, k) => n === 1 ? 0 : Math.round(k * (total - 1) / (n - 1))); }
+            console.log(list.filter((_, i) => i % 20 === ${{ matrix.shard }}).join(' '));
+          ")
+          if [ -z "$FRAMES" ]; then echo "shard ${{ matrix.shard }}: no frames assigned, nothing to render"; exit 0; fi
+          echo "shard ${{ matrix.shard }} renders frames: $FRAMES"
           CAP_FLAG=""
           if [ "${{ needs.probe.outputs.captions }}" = "false" ]; then CAP_FLAG="--nocaps"; fi
           OUT_DIR="out/${{ needs.probe.outputs.film_slug }}/stills"
-          if [ -n "${{ needs.probe.outputs.stills_frames }}" ]; then
-            node scripts/stills.mjs ${{ needs.probe.outputs.stills_frames }} --id "${{ needs.probe.outputs.composition_id }}" --quality 0 --scale 1 --out "$OUT_DIR" $CAP_FLAG
-          else
-            node scripts/stills.mjs --count 16 --id "${{ needs.probe.outputs.composition_id }}" --quality 0 --scale 1 --out "$OUT_DIR" $CAP_FLAG
-          fi
-          python3 scripts/sheet.py "$OUT_DIR" "out/${{ needs.probe.outputs.film_slug }}/sheet.jpg"
+          node scripts/stills.mjs $FRAMES --id "${{ needs.probe.outputs.composition_id }}" --quality 0 --scale 1 --out "$OUT_DIR" $CAP_FLAG
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fleet-stills-${{ needs.probe.outputs.film_slug }}-part-${{ matrix.shard }}
+          path: "${{ needs.probe.outputs.kit_dir }}/out/${{ needs.probe.outputs.film_slug }}/stills/*.png"
+          if-no-files-found: ignore
+
+  stills_sheet:
+    needs: [probe, stills_shard]
+    if: ${{ needs.probe.outputs.mode == 'stills' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          pattern: fleet-stills-${{ needs.probe.outputs.film_slug }}-part-*
+          merge-multiple: true
+      - name: Assemble The Contact Sheet From All 20 Shards
+        run: |
+          OUT_DIR="${{ needs.probe.outputs.kit_dir }}/out/${{ needs.probe.outputs.film_slug }}"
+          mkdir -p "$OUT_DIR/stills"
+          cp parts/*.png "$OUT_DIR/stills/"
+          ls -1 "$OUT_DIR/stills" | wc -l
+          python3 "${{ needs.probe.outputs.kit_dir }}/scripts/sheet.py" "$OUT_DIR/stills" "$OUT_DIR/sheet.jpg"
 
       - uses: actions/upload-artifact@v4
         with:
