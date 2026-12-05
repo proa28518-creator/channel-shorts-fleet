@@ -491,7 +491,7 @@ function shots(world: World): Shot[] {
       // final callback: the hook's framing — the sign, the corner, the stopped car — held to the last word and past it
       id: 'final: one mistake', a: W.final, b: W.end, look: M, hand: 0.25,
       grade: () => ({ sat: 0.85 }),
-      cam: (t) => ({ pos: move(t, W.final, W.end, V(12.4, 1.7, 5.2), V(12.0, 1.6, 4.8), easeInOutSine), tgt: V(7.2, 1.0, 0.9), fov: 46 }),
+      cam: (t) => ({ pos: move(t, W.final, W.end, V(8.6, 1.55, 6.8), V(8.4, 1.5, 6.5), easeInOutSine), tgt: V(7.5, 1.0, 0.85), fov: 46 }),
       act: (t, f) => {
         f.stage(t, false);
         f.put('duke', f.seat('duke'), { face: 'sleepy', arms: 'down', lean: 0.5, tilt: 0.25 });
