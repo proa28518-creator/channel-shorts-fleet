@@ -134,7 +134,7 @@ const W = {
   noticed: at('واكتشف'),
   coincidence: at('والصدفة'),
   princip: at('جافريلو'),
-  standing: at('كان'),
+  standing: at('كان', 1),
   gaveUp: at('وكان'),
   found: at('لقى'),
   drew: at('طلع'),
@@ -146,7 +146,7 @@ const W = {
   alliances: at('والتحالفات'),
   war: at('وبدأت'),
   twenty: at('20'),
-  final: at('غلطة', 2),
+  final: at('غلطة', 1),
   end: WORDS[WORDS.length - 1].e + 1.05, // the last shot holds after the last word (the house style's held ending)
 };
 export const DURATION = W.end;
