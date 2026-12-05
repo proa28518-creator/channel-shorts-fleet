@@ -290,7 +290,7 @@ function shots(world: World): Shot[] {
     {
       // a hand throws a bomb: the camera rides the bomb's arc
       id: 'the bomb is thrown', a: W.bomb, b: W.but, look: M, hand: 0.8,
-      cam: (t) => ({ pos: drift(V(5.4, 1.8, -12.8), t), tgt: bombPos(t).add(V(0, 0.2, 0)), fov: 46 }),
+      cam: (t) => ({ pos: drift(V(3.0, 1.6, -11.2), t), tgt: bombPos(t).add(V(0, 0.2, 0)), fov: 46 }),
       act: (t, f) => {
         f.stage(t); quayCrowd(f, t, 'calm');
         f.put('x6', V(3.3, 0, -17.6), { face: 'angry', arms: 'hammer', armsFrom: 'down', armsK: smoothstep(W.bomb + 0.4, W.bomb + 0.6, t), turn: -0.5 });
@@ -491,7 +491,7 @@ function shots(world: World): Shot[] {
       // final callback: the hook's framing — the sign, the corner, the stopped car — held to the last word and past it
       id: 'final: one mistake', a: W.final, b: W.end, look: M, hand: 0.25,
       grade: () => ({ sat: 0.85 }),
-      cam: (t) => ({ pos: move(t, W.final, W.end, V(3.9, 1.6, 5.6), V(3.7, 1.5, 5.2), easeInOutSine), tgt: V(7.0, 1.0, 1.0), fov: 46 }),
+      cam: (t) => ({ pos: move(t, W.final, W.end, V(12.4, 1.7, 5.2), V(12.0, 1.6, 4.8), easeInOutSine), tgt: V(7.2, 1.0, 0.9), fov: 46 }),
       act: (t, f) => {
         f.stage(t, false);
         f.put('duke', f.seat('duke'), { face: 'sleepy', arms: 'down', lean: 0.5, tilt: 0.25 });
