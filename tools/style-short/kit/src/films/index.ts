@@ -2,6 +2,7 @@
 // films/mill (the full worked example) to films/<name>, then add it here.
 import { FilmDef } from '../types';
 import { mill } from './mill';
+import { sarajevo } from './sarajevo';
 import { starterDay, starterNight } from './starter';
 
-export const FILMS: FilmDef[] = [mill, starterDay, starterNight];
+export const FILMS: FilmDef[] = [mill, starterDay, starterNight, sarajevo];
